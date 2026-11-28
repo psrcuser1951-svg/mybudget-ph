@@ -1,7 +1,7 @@
 name: DB3 recovery regression
 on:
-  push:
-    branches: [rollback-v03a-db3]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
