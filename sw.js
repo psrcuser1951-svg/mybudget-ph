@@ -1,4 +1,4 @@
-const CACHE='mybudget-ph-shell-v03a';
+const CACHE='mybudget-ph-shell-recovery-db3';
 const ROOT=new URL('./',self.location.href).href;
 const SHELL=new URL('index.html',ROOT).href;
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new Request(new URL(x,ROOT),{cache:'reload'})));await self.skipWaiting();})());});
