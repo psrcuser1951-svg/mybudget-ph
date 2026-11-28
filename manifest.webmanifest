@@ -1,7 +1,7 @@
 {
-  "name": "MyBudget PH",
-  "short_name": "MyBudget PH",
-  "id": "./",
+  "name": "MyBudget PH TEST PREVIEW",
+  "short_name": "Budget TEST",
+  "id": "./preview",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
