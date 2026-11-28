@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();await page.goto('http://localhost:8080');await page.waitForFunction(()=>document.querySelector('#billAdd')&&!document.querySelector('#billAdd').disabled);
+await page.evaluate(async()=>{await operation('readwrite',s=>s.add({kind:'income',cents:100000,label:'Test',date:today(),notes:''}));await budgetOp('readwrite',s=>s.put({id:today().slice(0,7)+'|Water',month:today().slice(0,7),category:'Water',mode:'manual',value:50000}));const b={id:'test-bill',name:'Water',category:'Water',cents:10000,date:'2028-01-31',repeat:'monthly',paid:false,day:31};await billOp('readwrite',s=>s.add(b));await payBill(b.id,true);});
+assert.equal(await page.evaluate(async()=> (await operation('readonly',s=>s.getAll())).length),2);
+assert.equal(await page.evaluate(async()=> (await budgetOp('readonly',s=>s.getAll())).length),1);
+assert.equal(await page.evaluate(()=>nextBillDate('2028-01-31',31)),'2028-02-29');
+assert.equal(await page.evaluate(async()=>{try{await payBill('test-bill',true);return false}catch{return true}}),true);
+assert.equal(await page.evaluate(async()=> (await operation('readonly',s=>s.getAll())).length),2);
+await page.evaluate(async()=>{const b=(await billOp('readonly',s=>s.getAll())).find(x=>!x.paid);await payBill(b.id,false)});
+assert.equal(await page.evaluate(async()=> (await operation('readonly',s=>s.getAll())).length),2);
+await page.selectOption('#themeChoice','dark');await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');console.log('Payment, recurrence, budget and theme checks passed');}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
